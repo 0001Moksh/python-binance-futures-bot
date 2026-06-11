@@ -7,7 +7,6 @@ from decimal import Decimal
 from unittest import TestCase
 from unittest.mock import patch
 
-import click
 from click.testing import CliRunner
 
 import cli as cli_module
@@ -115,5 +114,5 @@ class LoggingRegressionTests(TestCase):
                 )
 
         self.assertNotEqual(result.exit_code, 0)
-                self.assertIsInstance(result.exception, SystemExit)
+        self.assertIsInstance(result.exception, SystemExit)
         self.assertNotIn("Traceback", result.output)

@@ -70,7 +70,7 @@ def healthcheck_command(ctx: click.Context) -> None:
         client.log_diagnostics()
         response = client.ping()
     except (ConfigurationError, RuntimeError) as exc:
-        logger.exception("Healthcheck failed")
+        logger.error("Healthcheck failed", extra={"error_message": str(exc)})
         raise click.ClickException(str(exc)) from exc
     finally:
         if client is not None:
@@ -92,7 +92,7 @@ def debug_config_command(ctx: click.Context) -> None:
         client = BinanceFuturesClient(config)
         info = client.get_diagnostics()
     except (ConfigurationError, RuntimeError) as exc:
-        logger.exception("Debug config failed")
+        logger.error("Debug config failed", extra={"error_message": str(exc)})
         raise click.ClickException(str(exc)) from exc
     finally:
         if client is not None:
@@ -159,7 +159,7 @@ def place_order_command(
         )
         result = service.place_order(request, dry_run=not execute)
     except (ValidationError, ConfigurationError, RuntimeError, AuthenticationError) as exc:
-        logger.exception("Order processing failed")
+        logger.error("Order processing failed", extra={"error_message": str(exc)})
         raise click.ClickException(str(exc)) from exc
     finally:
         if client is not None:

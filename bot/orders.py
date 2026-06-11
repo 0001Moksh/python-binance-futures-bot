@@ -175,15 +175,25 @@ class OrderService:
                 raise AuthenticationError(
                     "Authentication failed. Check Futures Testnet API key, API secret, permissions, and endpoint configuration."
                 ) from exc
-            self._logger.exception(
+            self._logger.error(
                 "Failed to submit Binance Futures order",
-                extra={"symbol": request.symbol, "side": request.side, "order_type": request.order_type},
+                extra={
+                    "symbol": request.symbol,
+                    "side": request.side,
+                    "order_type": request.order_type,
+                    "error_message": str(exc),
+                },
             )
             raise RuntimeError("Binance rejected the futures order request.") from exc
         except (BinanceRequestException, RequestException) as exc:
-            self._logger.exception(
+            self._logger.error(
                 "Network error during Binance Futures order submission",
-                extra={"symbol": request.symbol, "side": request.side, "order_type": request.order_type},
+                extra={
+                    "symbol": request.symbol,
+                    "side": request.side,
+                    "order_type": request.order_type,
+                    "error_message": str(exc),
+                },
             )
             raise RuntimeError("Network error. Check your connection and Binance Futures Testnet availability.") from exc
 

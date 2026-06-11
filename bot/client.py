@@ -183,7 +183,10 @@ class BinanceFuturesClient:
         try:
             return self._client.futures_ping()
         except (BinanceAPIException, BinanceRequestException, RequestException) as exc:
-            self._logger.exception("Failed to ping Binance Futures testnet")
+            self._logger.error(
+                "Failed to ping Binance Futures testnet",
+                extra={"error_message": str(exc)},
+            )
             raise RuntimeError("Unable to reach Binance Futures Testnet.") from exc
 
     def get_symbol_rules(self, symbol: str) -> SymbolRules:
@@ -196,7 +199,10 @@ class BinanceFuturesClient:
         try:
             exchange_info = self._client.futures_exchange_info()
         except (BinanceAPIException, BinanceRequestException, RequestException) as exc:
-            self._logger.exception("Failed to fetch futures exchange info")
+            self._logger.error(
+                "Failed to fetch futures exchange info",
+                extra={"error_message": str(exc)},
+            )
             raise RuntimeError("Unable to fetch Binance Futures exchange rules.") from exc
 
         symbols = exchange_info.get("symbols", [])
